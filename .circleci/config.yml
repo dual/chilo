@@ -5,7 +5,7 @@ orbs:
 commands:
     install-kreyac-cli:
         steps:
-            - run: wget https://stable-downloads.kreya.app/1.17.0/kreyac-linux-x64.tar.gz
+            - run: wget https://stable-downloads.kreya.app/1.22.0/kreyac-linux-x64.tar.gz
             - run: tar -xvzf kreyac-linux-x64.tar.gz
     install-postman-cli:
         steps:
@@ -88,7 +88,7 @@ commands:
 jobs:
     install-build:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - checkout
             - python/install-packages:
@@ -100,7 +100,7 @@ jobs:
                     - ./*
     lint:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -108,7 +108,7 @@ jobs:
             - lint-code
     type-check:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -116,7 +116,7 @@ jobs:
             - mypy-test
     unit-test:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -126,7 +126,7 @@ jobs:
             - sonarcloud/scan
     integration-test-declarative:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -137,7 +137,7 @@ jobs:
             - postman-test-api
     integration-test-openapi:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -148,7 +148,7 @@ jobs:
             - postman-test-api
     integration-test-gunicorn:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -159,7 +159,7 @@ jobs:
             - postman-test-api
     integration-test-grpc:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - attach_workspace:
                 at: ~/project
@@ -170,7 +170,7 @@ jobs:
             - kreyac-test-grpc
     install-build-publish:
         docker:
-            - image: cimg/python:3.9.17
+            - image: cimg/python:3.14.10
         steps:
             - checkout
             - python/install-packages:

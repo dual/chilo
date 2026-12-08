@@ -68,7 +68,7 @@ class RequirementsHandler:
 
     def __get_request_instance(self, request: Request) -> Union[Request, Any]:
         if self.__request_class and inspect.isclass(self.__request_class):
-            return self.__request_class(request=request)
+            return self.__request_class(request=request)  # type: ignore[call-arg]  # isclass() narrows to type[object]
         return request
 
     def __run_start_functions(self, request: Request, response: Response) -> None:
